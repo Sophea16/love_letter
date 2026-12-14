@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #C8A2C8;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Envelope */
+.container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+}
+
+.envelope {
+    position: absolute;
+    width: 300px;
+    height: 190px;
+    bottom: 0;
+    background: #E6B9D0;
+    border-radius: 8px;
+    z-index: 3;
+    cursor: pointer;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #D98BB5;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 4;
+}
+
+.envelope::after {
+    content: "💌";
+    position: absolute;
+    font-size: 45px;
+    left: 50%;
+    top: 65px;
+    transform: translateX(-50%);
+}
+
+.envelope-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: 15px;
+    color: white;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* Full-screen letter */
+.letter {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 45px 25px;
+    background: #F3E8F8;
+    overflow-y: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: 0.8s ease;
+    z-index: 1;
+}
+
+.letter h1 {
+    color: #B04B91;
+    font-size: clamp(25px, 5vw, 42px);
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #754568;
+    font-size: clamp(18px, 3vw, 25px);
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 12px auto;
+}
+
+.bow {
+    font-size: 38px;
+    margin: 10px;
+}
+
+.container.open .letter {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 10;
+}
+
+.container.open .envelope {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.open .envelope::before {
+    transform: rotateX(180deg);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <div class="letter">
+        <div class="bow">🎀 💗 🎀</div>
+
+        <h1>I LOVE YOU SO MUCH BBYY 💗</h1>
+
+        <p>
+            You're a beautiful part of my life that I never want to lose.
+        </p>
+
+        <p>
+            I'm so, so lucky to have you in my life,
+            and thank you so much for coming into my world.
+        </p>
+
+        <p>
+            YOU AREEE MYYYY EVERYTHINGG BBYY!
+        </p>
+
+        <p>
+            BONG SLANH OUNN BBY MAUH MAUH 💗😘
+        </p>
+
+        <div class="bow">🎀 💗 🎀</div>
+    </div>
+
+    <div class="envelope" onclick="openLetter()">
+        <div class="envelope-text">OPEN IT BBYYY 💌</div>
+    </div>
+
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("container").classList.add("open");
+}
+</script>
+
+</body>
+</html>
+
